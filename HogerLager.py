@@ -1,14 +1,6 @@
-# from apgiotboard import led
-# from time import sleep
-# from random import randint
-
-# secret = randint(1, 64)
-
-# print(secret)
-
 from machine import Pin, ADC
 from time import sleep
-import random
+from random import randint
 from apgiotboard import led   # <- pas de modulenaam aan
 
 knop = Pin(22, Pin.IN, Pin.PULL_UP)   # ingedrukt = 0 (test dit!)
@@ -36,7 +28,7 @@ def wacht_op_loslaten():
         sleep(0.05)
 
 while True:                       # elk spel
-    geheim = random.randint(1, 63)
+    geheim = randint(1, 63)
     pogingen = 0
     alles_uit()
 

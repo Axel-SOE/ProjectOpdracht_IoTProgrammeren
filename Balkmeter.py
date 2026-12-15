@@ -16,5 +16,3 @@ while True:
             leds[i].on()
         else:
             leds[i].off()
-
-    sleep(0.05)
