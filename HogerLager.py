@@ -1,64 +1,42 @@
-from machine import Pin, ADC
+from apgiotboard import get_leds, get_color_leds, all_leds_off, dial_value, button_pressed
 from time import sleep
 from random import randint
-from apgiotboard import led   # <- pas de modulenaam aan
 
-knop = Pin(22, Pin.IN, Pin.PULL_UP)   # ingedrukt = 0 (test dit!)
-draai = ADC(28)
-
-ORANJE = range(2, 8)   # GPIO 2..7 = 6 leds
-GROEN = 8
-ROOD = 9
-
-def lees_getal():
-    """Draaiknop (0-65535) omzetten naar 1 t/m 63."""
-    return 1 + draai.read_u16() * 63 // 65536
+ORANJE = get_color_leds('orange')   # 6 leds
+ROOD = get_color_leds('red')[0]     # rood = lager
+GROEN = get_color_leds('green')[0]  # groen = hoger
 
 def toon_binair(getal):
-    """Laat getal binair zien op de 6 oranje leds."""
-    for i in range(6):
-        led(2 + i).value((getal >> i) & 1)
-
-def alles_uit():
-    for pin in range(2, 10):
-        led(pin).off()
-
-def wacht_op_loslaten():
-    while knop.value() == 0:
-        sleep(0.05)
+    """Toon getal binair op de oranje leds, kleinste bit op led 3."""
+    for ld in ORANJE:
+        ld.value(getal % 2)
+        getal = getal // 2
 
 while True:                       # elk spel
     geheim = randint(1, 63)
     pogingen = 0
-    alles_uit()
+    gok = 0
+    all_leds_off()
 
-    while True:                   # elke poging
-        gok = lees_getal()
-        toon_binair(gok)
+    while gok != geheim:          # tot het juist is
+        keuze = dial_value(62, invert=False) + 1   # 1 t/m 63
+        toon_binair(keuze)
 
-        if knop.value() == 0:     # knop ingedrukt = bevestigen
+        if button_pressed(1, until_released=True):
+            gok = keuze
             pogingen += 1
-            wacht_op_loslaten()
+            ROOD.value(geheim < gok)
+            GROEN.value(geheim > gok)
+        sleep(1)
+        ROOD.off()
+        GROEN.off()
 
-            if gok == geheim:
-                break
-            elif geheim < gok:    # geheim getal is lager
-                led(ROOD).on()
-                led(GROEN).off()
-            else:                 # geheim getal is hoger
-                led(GROEN).on()
-                led(ROOD).off()
-        sleep(0.05)
-
-    # Juist geraden: alle leds knipperen
-    for _ in range(5):
-        for pin in range(2, 10):
-            led(pin).on()
+    for i in range(5):            # gewonnen: alles knippert
+        for ld in get_leds():
+            ld.on()
         sleep(0.3)
-        alles_uit()
+        all_leds_off()
         sleep(0.3)
 
-    # Aantal pogingen binair tonen
-    alles_uit()
-    toon_binair(pogingen)
+    toon_binair(pogingen)         # aantal pogingen
     sleep(4)
