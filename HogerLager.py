@@ -12,31 +12,34 @@ def toon_binair(getal):
         ld.value(getal % 2)
         getal = getal // 2
 
-while True:                       # elk spel
-    geheim = randint(1, 63)
-    pogingen = 0
-    gok = 0
-    all_leds_off()
-
-    while gok != geheim:          # tot het juist is
-        keuze = dial_value(62, invert=False) + 1   # 1 t/m 63
-        toon_binair(keuze)
-
-        if button_pressed(1, until_released=True):
-            gok = keuze
-            pogingen += 1
-            ROOD.value(geheim < gok)
-            GROEN.value(geheim > gok)
-        sleep(1)
-        ROOD.off()
-        GROEN.off()
-
-    for i in range(5):            # gewonnen: alles knippert
-        for ld in get_leds():
-            ld.on()
-        sleep(0.3)
+try:
+    while True:                       # elk spel
+        geheim = randint(1, 63)
+        pogingen = 0
+        gok = 0
         all_leds_off()
-        sleep(0.3)
 
-    toon_binair(pogingen)         # aantal pogingen
-    sleep(4)
+        while gok != geheim:          # tot het juist is
+            keuze = dial_value(62, invert=False) + 1   # 1 t/m 63
+            toon_binair(keuze)
+
+            if button_pressed(1, until_released=True):
+                gok = keuze
+                pogingen += 1
+                ROOD.value(geheim < gok)
+                GROEN.value(geheim > gok)
+            sleep(1)
+            ROOD.off()
+            GROEN.off()
+
+        for i in range(5):            # gewonnen: alles knippert
+            for ld in get_leds():
+                ld.on()
+            sleep(0.3)
+            all_leds_off()
+            sleep(0.3)
+
+        toon_binair(pogingen)         # aantal pogingen
+        sleep(4)
+finally:
+    all_leds_off()
