@@ -6,6 +6,8 @@ ORANJE = get_color_leds('orange')   # 6 leds
 ROOD = get_color_leds('red')[0]     # rood = lager
 GROEN = get_color_leds('green')[0]  # groen = hoger
 
+# Binaire tafel 6 oranje leds: 32 16 8 4 2 1
+
 def toon_binair(getal):
     """Toon getal binair op de oranje leds, kleinste bit op led 3."""
     for ld in ORANJE:
@@ -15,6 +17,7 @@ def toon_binair(getal):
 try:
     while True:                       # elk spel
         geheim = randint(1, 63)
+        print(geheim)
         pogingen = 0
         gok = 0
         all_leds_off()
@@ -38,6 +41,7 @@ try:
             sleep(0.3)
             all_leds_off()
             sleep(0.3)
+        exit()
 
         toon_binair(pogingen)         # aantal pogingen
         sleep(4)

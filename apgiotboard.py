@@ -15,6 +15,7 @@ from machine import Pin, ADC
 
 
 MAXLED=8 # constant indicating the highest led number
+TEMPSENSOR = ADC(4) # Onboard temperatuur sensor op Pico
 
 
 # h15oef7 + h16oef3
@@ -72,7 +73,7 @@ def dial_value(high=65535, invert=True):
     return high - value if invert else value
 
 def get_color_leds(color):
-    """Return the leds with color 'red', 'green' or 'orange'."""
+    """Return leds in groep op basis van kleur en zet ze in een lijst."""
     if color == 'red':
         return get_leds(1, 1)
     if color == 'green':
@@ -82,8 +83,8 @@ def get_color_leds(color):
     return []
 
 def temperature():
-    """Return the temperature of the Pico's chip in degrees Celsius."""
-    voltage = ADC(4).read_u16() * 3.3 / 65535
+    """Return de temperatuur van de pico sensor in graden celsius"""
+    voltage = TEMPSENSOR.read_u16() * 3.3 / 65535
     return 27 - (voltage - 0.706) / 0.001721
 
 # The code in the if-statement is only executed when this file is run as script,
