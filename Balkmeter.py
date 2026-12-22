@@ -24,6 +24,8 @@ try:
                 leds[i].on()
             else:
                 leds[i].off()
-        sleep(0.3)
+        sleep(0.5)
+except KeyboardInterrupt:
+    print("Balkmeter gestopt. Goodbye! :)")
 finally:
     all_leds_off()  # wordt uitgevoerd als je op Stop of Ctrl+C drukt

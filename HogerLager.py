@@ -43,7 +43,9 @@ try:
             sleep(0.3)
         exit()
 
-        toon_binair(pogingen)         # aantal pogingen
-        sleep(4)
+        # toon_binair(pogingen)         # aantal pogingen, mischien later
+        # sleep(4)
+except KeyboardInterrupt:
+    print("Spel gestopt. Goodbye! :)")
 finally:
     all_leds_off()
