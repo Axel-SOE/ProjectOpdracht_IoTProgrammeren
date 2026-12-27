@@ -1,7 +1,7 @@
 from apgiotboard import get_leds, dial_value, button_pressed, all_leds_off, MAXLED
 from time import sleep, time
 
-MINUUT = 10 # seconden in 1 "minuut"; zet op 5 om snel te testen
+MINUUT = 60 # seconden in 1 "minuut"; zet op 5 om snel te testen
 
 leds = get_leds() # lijst met led 1 t/m 8
 try:
