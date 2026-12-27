@@ -34,7 +34,7 @@ try:
             teller = 0
             while not (button_pressed(1) or button_pressed(2)):   # elke knop stopt het alarm
                 teller += 1
-                if teller == 10:                 # 10 x 0,01 s = 1 stap per 0,1 s
+                if teller == 10:                 # 10 x 0,01 seconden = 1 stap per 0,1 seconden
                     teller = 0
                     for i in range(MAXLED):
                         leds[i].value(i == positie)
