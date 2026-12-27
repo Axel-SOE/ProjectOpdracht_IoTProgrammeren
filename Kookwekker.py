@@ -45,4 +45,4 @@ try:
                     positie += richting
                 sleep(0.01)
 finally:
-    all_leds_off()  # leds uit wanneer het script stopt.
+    all_leds_off()  # leds uit wanneer het script stopt zoals alle andere scripts.

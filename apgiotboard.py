@@ -82,11 +82,6 @@ def get_color_leds(color):
         return get_leds(3, MAXLED)
     return []
 
-def temperature():
-    """Return de temperatuur van de pico sensor in graden celsius""" # Ga ik waarschijnlijk niet gebruiken
-    voltage = TEMPSENSOR.read_u16() * 3.3 / 65535
-    return 27 - (voltage - 0.706) / 0.001721
-
 # The code in the if-statement is only executed when this file is run as script,
 # not when imported as a module. It makes it easy to quickly test the functions.
 if __name__ == '__main__':
