@@ -83,7 +83,7 @@ def get_color_leds(color):
     return []
 
 def temperature():
-    """Return de temperatuur van de pico sensor in graden celsius"""
+    """Return de temperatuur van de pico sensor in graden celsius""" # Ga ik waarschijnlijk niet gebruiken
     voltage = TEMPSENSOR.read_u16() * 3.3 / 65535
     return 27 - (voltage - 0.706) / 0.001721
 
