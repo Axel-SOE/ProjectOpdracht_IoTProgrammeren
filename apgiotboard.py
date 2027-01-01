@@ -15,8 +15,6 @@ from machine import Pin, ADC
 
 
 MAXLED=8 # constant indicating the highest led number
-TEMPSENSOR = ADC(4) # Onboard temperatuur sensor op Pico
-
 
 # h15oef7 + h16oef3
 def led(n, use_pin=False):
