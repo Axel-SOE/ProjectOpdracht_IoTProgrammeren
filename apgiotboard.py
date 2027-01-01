@@ -29,20 +29,17 @@ def led(n, use_pin=False):
         return Pin(n+1, mode=Pin.OUT)
     raise ValueError(f"Unknown led {n}")
 
-
 # h15oef10 + h15oef13 (first > last)
 def get_leds(first=1, last=MAXLED):
     """Get a list of leds from firstled to lastled inclusive."""
     step = 1 if first <= last else -1
     return [led(id) for id in range(first, last + step, step)]
 
-
 # h15oef11
 def all_leds_off():
     """Turn all leds off (including the onboard green led)."""
     for led in get_leds(first=0):
         led.off()
-
 
 # h16oef1 + h16oef2 (error handling)
 def button(n):
@@ -51,7 +48,6 @@ def button(n):
     if 1 <= n <= len(pins):
         return Pin(pins[n-1], mode=Pin.IN, pull=Pin.PULL_UP)
     raise ValueError(f"Unknown button {n}")
-
 
 # h16oef4 + h17oef1b
 def button_pressed(n, until_released=False):
@@ -62,7 +58,6 @@ def button_pressed(n, until_released=False):
     while button(n).value() == 0:
         time.sleep_ms(50)
     return True
-
 
 # h17oef1a
 def dial_value(high=65535, invert=True):
