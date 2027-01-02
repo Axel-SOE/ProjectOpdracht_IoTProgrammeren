@@ -75,6 +75,16 @@ def get_color_leds(color):
         return get_leds(3, MAXLED)
     return []
 
+ONBOARD_LED = led(0)  
+
+def toon_aantal(aantal):
+    """Knipper de onboard led één keer per gebruikte poging"""
+    for i in range(aantal):
+        ONBOARD_LED.on()
+        sleep(0.50)
+        ONBOARD_LED.off()
+        sleep(0.50)
+
 # The code in the if-statement is only executed when this file is run as script,
 # not when imported as a module. It makes it easy to quickly test the functions.
 if __name__ == '__main__':
