@@ -44,7 +44,7 @@ try:
 
         sleep(1)                      # Korte pauze voor het tellen
         toon_aantal(Pogingen)
-        break
+        sleep(2)                      # Even wachten tot het nieuwe spel
 
 except KeyboardInterrupt:
     print("Spel gestopt. Goodbye! :)")
