@@ -58,4 +58,4 @@ try:
 except KeyboardInterrupt:
     print("Spel gestopt. Goodbye! :)")
 finally:
-    all_leds_off()
+    all_leds_off() # zet alle leds terug uit nadat het script eindigd. Zo staan ze allemaal terug netjes uit wanneer het volgende hoger / lager spel begint. (run / stop)
