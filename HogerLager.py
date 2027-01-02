@@ -5,7 +5,6 @@ from random import randint
 ORANJE = get_color_leds('orange')   # 6 leds
 ROOD = get_color_leds('red')[0]     # rood = lager
 GROEN = get_color_leds('green')[0]  # groen = hoger
-ONBOARD_LED = led(0)                    # onboard led = aantal pogingen
 
 # Binaire tafel 6 oranje leds: 32 16 8 4 2 1
 
@@ -15,14 +14,6 @@ def toon_binair(getal):
         oranje_led.value(getal % 2)
         getal = getal // 2             # deelt door 2 en gooit de rest weg. Zo schuift de volgende bit naar voren.
     sleep(0.50)
-
-def toon_aantal(aantal):
-    """Knipper de onboard led één keer per gebruikte poging"""
-    for i in range(aantal):
-        ONBOARD_LED.on()
-        sleep(1)
-        ONBOARD_LED.off()
-        sleep(1)
 
 try:
     while True:                       # Elk spel
